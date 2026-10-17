@@ -1,0 +1,446 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HorizonBirth — 网络边界的重构与连接记录</title><meta name="description" content="HorizonBirth 从秩序重构的视角审视现代网络接入。通过精细分流机制、高阶数据拓扑与务实的订阅架构，为长期漫游在复杂拓扑中的个人与协作团队提供沉静且可预测的网络服务。"><meta name="keywords" content="HorizonBirth, 专线网络, 网络路由, 跨境链路, 订阅方案, 数字化分流"><meta name="robots" content="index,follow"><link rel="canonical" href="https://p-e371a1b4f4.lingyunjob.cn/"><meta property="og:type" content="website"><meta property="og:title" content="HorizonBirth — 网络边界的重构与连接记录"><meta property="og:description" content="HorizonBirth 从秩序重构的视角审视现代网络接入。通过精细分流机制、高阶数据拓扑与务实的订阅架构，为长期漫游在复杂拓扑中的个人与协作团队提供沉静且可预测的网络服务。"><meta property="og:url" content="https://p-e371a1b4f4.lingyunjob.cn/"><meta property="og:site_name" content="HorizonBirth"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://p-e371a1b4f4.lingyunjob.cn/", "name": "HorizonBirth — 网络边界的重构与连接记录", "description": "HorizonBirth 从秩序重构的视角审视现代网络接入。通过精细分流机制、高阶数据拓扑与务实的订阅架构，为长期漫游在复杂拓扑中的个人与协作团队提供沉静且可预测的网络服务。", "inLanguage": "zh-CN"}</script><meta name="publisher-task" content="1151d64edd79db5880da4eac:45bf49199f840aa2491401fb532135972929c91789c295d3ef5ab63c79f2cec0:c34265338deda1d1e592"></head><body id="top"><style>
+    :root {--bg: #FAF7F2;--bg-alt: #F2ECE3;--burgundy: #5B1825;--burgundy-deep: #3B0E17;--burgundy-light: #83273A;--burgundy-soft: #EFE4E1;--ivory: #FFFDF9;--text: #2C2627;--text-muted: #6E6365;--border: #DFD5C8;--border-accent: #5B1825;--line: #CEBEAC}
+
+    * {box-sizing: border-box;margin: 0;padding: 0}
+
+    body {background-color: var(--bg);color: var(--text);font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Serif SC", serif;line-height: 1.78;font-size: 16px;padding-bottom: 80px}
+
+    a {color: var(--burgundy);text-decoration: none}
+
+    a:hover {text-decoration: underline}
+
+    /* 容器 */
+    .container {max-width: 980px;margin: 0 auto;padding: 0 24px}
+
+    /* 顶部引题 */
+    .masthead {border-bottom: 1px solid var(--border);padding: 24px 0 16px;margin-bottom: 48px}
+
+    .masthead-inner {display: flex;justify-content: space-between;align-items: baseline;font-size: 13px;color: var(--text-muted);letter-spacing: 0.08em;text-transform: uppercase}
+
+    .masthead-tagline {font-style: italic;letter-spacing: 0.02em;text-transform: none}
+
+    /* Hero: 纵向时间线引入 */
+    .hero-timeline {padding: 20px 0 64px;border-bottom: 1px solid var(--border)}
+
+    .brand-title {font-size: clamp(2.4rem, 5.5vw, 3.8rem);font-weight: 700;color: var(--burgundy-deep);line-height: 1.15;letter-spacing: -0.02em;margin-bottom: 16px}
+
+    .lead-essay {font-size: 1.125rem;color: var(--text-muted);max-width: 760px;margin-bottom: 48px;font-family: "PingFang SC", "Hiragino Sans GB", sans-serif}
+
+    .timeline {position: relative;margin-left: 18px;padding-left: 36px;border-left: 2px solid var(--burgundy)}
+
+    .timeline-node {position: relative;margin-bottom: 40px}
+
+    .timeline-node:last-child {margin-bottom: 0}
+
+    .timeline-node::before {content: "";position: absolute;left: -44px;top: 6px;width: 14px;height: 14px;border-radius: 50%;background: var(--ivory);border: 3px solid var(--burgundy)}
+
+    .timeline-node.active::before {background: var(--burgundy);box-shadow: 0 0 0 3px var(--burgundy-soft)}
+
+    .node-meta {font-size: 12px;font-weight: 700;letter-spacing: 0.1em;color: var(--burgundy-light);margin-bottom: 4px;text-transform: uppercase}
+
+    .node-title {font-size: 1.25rem;font-weight: 600;color: var(--burgundy-deep);margin-bottom: 8px}
+
+    .node-text {font-size: 0.96rem;color: var(--text);max-width: 680px;line-height: 1.68}
+
+    /* 章节通用 */
+    section {padding: 64px 0;border-bottom: 1px solid var(--border)}
+
+    .section-eyebrow {font-size: 12px;font-weight: 700;letter-spacing: 0.14em;color: var(--burgundy-light);text-transform: uppercase;margin-bottom: 8px;display: block}
+
+    .section-title {font-size: 2rem;color: var(--burgundy-deep);margin-bottom: 20px;font-weight: 700;letter-spacing: -0.01em}
+
+    .section-desc {font-size: 1rem;color: var(--text-muted);max-width: 720px;margin-bottom: 40px}
+
+    /* 卡片形态：4 左侧色条标记 */
+    .accent-card {background: var(--ivory);padding: 24px 28px;border: 1px solid var(--border);border-left: 6px solid var(--burgundy);margin-bottom: 24px}
+
+    .accent-card h3 {font-size: 1.2rem;color: var(--burgundy-deep);margin-bottom: 8px}
+
+    .accent-card p {font-size: 0.95rem;color: var(--text);line-height: 1.68}
+
+    /* 原理网格 */
+    .manifesto-grid {display: grid;grid-template-columns: 1fr;gap: 20px}
+
+    /* 套餐展示：3 阶梯式递进排列 */
+    .tier-staircase {display: flex;flex-direction: column;gap: 24px;position: relative}
+
+    .tier-step {background: var(--ivory);border: 1px solid var(--border);border-left: 8px solid var(--burgundy);padding: 32px 32px 32px 36px;transition: transform 0.2s ease}
+
+    .tier-step.step-1 {width: 86%;align-self: flex-start;border-left-color: var(--line)}
+
+    .tier-step.step-2 {width: 93%;align-self: center;background: #FFF9F6;border-left-color: var(--burgundy);box-shadow: 0 8px 24px rgba(91, 24, 37, 0.06)}
+
+    .tier-step.step-3 {width: 100%;align-self: flex-end;border-left-color: var(--burgundy-deep);background: #FAF3EE}
+
+    .tier-header {display: flex;justify-content: space-between;align-items: baseline;flex-wrap: wrap;gap: 12px;margin-bottom: 12px;border-bottom: 1px dashed var(--border);padding-bottom: 16px}
+
+    .tier-name-wrap {display: flex;align-items: center;gap: 12px}
+
+    .tier-title {font-size: 1.45rem;color: var(--burgundy-deep);font-weight: 700}
+
+    .tier-tag {font-size: 11px;background: var(--burgundy);color: var(--ivory);padding: 2px 8px;border-radius: 2px;letter-spacing: 0.05em}
+
+    .tier-price-group {text-align: right}
+
+    .tier-price {font-size: 1.6rem;font-weight: 700;color: var(--burgundy-deep)}
+
+    .tier-annual {font-size: 0.85rem;color: var(--text-muted);display: block}
+
+    .tier-features {list-style: none;display: grid;grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));gap: 12px 20px;margin-top: 18px}
+
+    .tier-features li {font-size: 0.92rem;color: var(--text);position: relative;padding-left: 16px}
+
+    .tier-features li::before {content: "—";position: absolute;left: 0;color: var(--burgundy-light)}
+
+    .tier-action-bar {margin-top: 24px;display: flex;justify-content: flex-end}
+
+    .tier-btn {display: inline-block;padding: 8px 22px;font-size: 0.9rem;font-weight: 600;color: var(--ivory);background: var(--burgundy);border: 1px solid var(--burgundy);letter-spacing: 0.02em}
+
+    .tier-btn.secondary {background: transparent;color: var(--burgundy);border-color: var(--border-accent)}
+
+    .tier-btn:hover {text-decoration: none;background: var(--burgundy-deep);color: var(--ivory)}
+
+    /* 接入体系说明 (Clients) */
+    .client-guide-grid {display: grid;grid-template-columns: 1fr;gap: 20px}
+
+    .protocol-table {width: 100%;border-collapse: collapse;margin-top: 20px;font-size: 0.92rem}
+
+    .protocol-table th,
+    .protocol-table td {border: 1px solid var(--border);padding: 12px 16px;text-align: left}
+
+    .protocol-table th {background: var(--bg-alt);color: var(--burgundy-deep);font-weight: 600}
+
+    /* FAQ 展示：3 按主题分组 */
+    .faq-topic-group {margin-bottom: 48px}
+
+    .faq-topic-group:last-child {margin-bottom: 0}
+
+    .faq-topic-title {font-size: 1.25rem;color: var(--burgundy);border-bottom: 2px solid var(--burgundy-soft);padding-bottom: 8px;margin-bottom: 20px;font-weight: 600}
+
+    .faq-item {margin-bottom: 20px;padding-left: 18px;border-left: 3px solid var(--border)}
+
+    .faq-item h4 {font-size: 1.05rem;color: var(--burgundy-deep);margin-bottom: 6px}
+
+    .faq-item p {font-size: 0.94rem;color: var(--text);line-height: 1.7}
+
+    /* 纪要尾注 */
+    .colophon {padding: 48px 0;font-size: 0.85rem;color: var(--text-muted);border-top: 1px solid var(--border);margin-top: 32px}
+
+    /* 底部固定式文字导航：4 底部固定式文字导航 */
+    .fixed-bottom-nav {position: fixed;bottom: 0;left: 0;right: 0;background: rgba(250, 247, 242, 0.96);backdrop-filter: blur(8px);-webkit-backdrop-filter: blur(8px);border-top: 1px solid var(--border);z-index: 100;padding: 12px 0}
+
+    .bottom-nav-inner {max-width: 980px;margin: 0 auto;padding: 0 24px;display: flex;justify-content: space-between;align-items: center;flex-wrap: wrap;gap: 12px}
+
+    .nav-brand {font-weight: 700;color: var(--burgundy-deep);font-size: 0.95rem;letter-spacing: 0.05em}
+
+    .nav-links {display: flex;gap: 24px;list-style: none;font-size: 0.88rem}
+
+    .nav-links a {color: var(--text);font-weight: 500}
+
+    .nav-links a:hover {color: var(--burgundy);text-decoration: none}
+
+    @media (max-width: 768px) {
+      body {padding-bottom: 110px}
+      .tier-step.step-1,
+      .tier-step.step-2,
+      .tier-step.step-3 {width: 100%;align-self: stretch}
+      .timeline {padding-left: 24px;margin-left: 10px}
+      .timeline-node::before {left: -32px}
+      .bottom-nav-inner {justify-content: center}
+      .nav-links {gap: 16px;flex-wrap: wrap;justify-content: center}
+    }
+  </style><header class="masthead">
+    <div class="container">
+      <div class="masthead-inner">
+        <span>网络拓扑研究与跨境通信记录</span>
+        <span class="masthead-tagline">“在边界被重新绘制之前，我们需要一种自省的连接”</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    
+    <section class="hero-timeline" id="narrative">
+      <h1 class="brand-title">HorizonBirth</h1>
+      <p class="lead-essay">
+        我们并不试图用夸饰的辞藻描述带宽与速率。在复杂的公网路由环境中，每一次包转发都是对网络边界的试探与交涉。HorizonBirth 的构想始于对数字生存空间的追问——当既有通道逐渐被杂音覆盖，连接应当如何重新确立它的确定性？
+      </p>
+
+      <div class="timeline">
+        <article class="timeline-node">
+          <div class="node-meta">阶段 01 / 认知与阻滞</div>
+          <h2 class="node-title">公网拓扑的离散化</h2>
+          <p class="node-text">
+            全球多点间歇性重试与拥塞已不再是偶发状况。传统的通用路由策略缺乏应对复杂边界策略的自适应能力，工作流被迫在断连与低效中消耗。连接在此时不再是隐形的背景设施，而成了显性的障碍。
+          </p>
+        </article>
+
+        <article class="timeline-node">
+          <div class="node-meta">阶段 02 / 方案实验</div>
+          <h2 class="node-title">专用隧道与静态分流的确立</h2>
+          <p class="node-text">
+            我们摒弃盲目扩充通用端口的粗放思路，转而审视点对点传输的时延底色。通过将国际接入流分离、构建基于规则的路由表，并配合专线转发节点，我们验证了高稳定性连接的可实现性。
+          </p>
+        </article>
+
+        <article class="timeline-node active">
+          <div class="node-meta">阶段 03 / HorizonBirth 诞生</div>
+          <h2 class="node-title">重构边界：秩序化的连接交付</h2>
+          <p class="node-text">
+            HorizonBirth 正式形成服务架构。不仅是传输数据的通道，更是一套关于稳定性、多端协作与透明订阅的系统实践，让远方的内容与本地终端保持理性的握手。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    
+    <section id="principles">
+      <span class="section-eyebrow">架构逻辑</span>
+      <h2 class="section-title">连接背后的三条约束</h2>
+      <p class="section-desc">
+        技术并无神秘之处，可靠性往往只是严格遵守系统约束的结果。以下原则贯穿 HorizonBirth 的每一处配置。
+      </p>
+
+      <div class="manifesto-grid">
+        <div class="accent-card">
+          <h3>规则分流，各归其道</h3>
+          <p>
+            境内常规数据流与跨境服务请求被严格依规则分离。本地请求无需绕行冗长线路，海外依赖项则直连优化池。这种非全盘代理的谨慎克制，规避了不必要的流量损耗与隐私暴露风险。
+          </p>
+        </div>
+
+        <div class="accent-card">
+          <h3>确定性优先于峰值突发</h3>
+          <p>
+            我们看重的是全天候 99% 分位数的时延稳定性，而非某一时段空跑出的峰值数字。通过对骨干专线节点的容量规划，HorizonBirth 旨在提供波动可控的日常工作环境。
+          </p>
+        </div>
+
+        <div class="accent-card">
+          <h3>无侵入式的通用适配</h3>
+          <p>
+            网络应当融入既有工具链，而非强迫用户更换系统习惯。HorizonBirth 不绑定私有加密客户端，遵循通用开源订阅规范，尊重终端所有者对配置文件的完全控制权。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="plans">
+      <span class="section-eyebrow">订阅阶梯</span>
+      <h2 class="section-title">递进式的方案选择</h2>
+      <p class="section-desc">
+        需求随生产力层级递增。我们不设定复杂的返利策略，仅按流量配额、并发终端数与专线优先级构建纯粹的订阅梯度。
+      </p>
+
+      <div class="tier-staircase">
+        
+        <article class="tier-step step-1">
+          <div class="tier-header">
+            <div class="tier-name-wrap">
+              <h3 class="tier-title">基础版</h3>
+            </div>
+            <div class="tier-price-group">
+              <span class="tier-price">¥15 / 月</span>
+              <span class="tier-annual">按年付仅需 ¥150/年</span>
+            </div>
+          </div>
+          <p>面向轻量查阅、个人开发文档检索与常规学术资讯的日常配置。</p>
+          <ul class="tier-features">
+            <li>每月 100GB 极速流量</li>
+            <li>支持 3 台设备同时在线</li>
+            <li>解锁基础流媒体</li>
+            <li>普通线路节点池</li>
+          </ul>
+          <div class="tier-action-bar">
+            <a href="#" class="tier-btn secondary">选定基础方案</a>
+          </div>
+        </article>
+
+        
+        <article class="tier-step step-2">
+          <div class="tier-header">
+            <div class="tier-name-wrap">
+              <h3 class="tier-title">旗舰版</h3>
+              <span class="tier-tag">推荐配置</span>
+            </div>
+            <div class="tier-price-group">
+              <span class="tier-price">¥35 / 月</span>
+              <span class="tier-annual">按年付仅需 ¥350/年</span>
+            </div>
+          </div>
+          <p>针对远程工作者、多媒体创作者及高频跨区调度的核心节点配置。</p>
+          <ul class="tier-features">
+            <li>每月 300GB 极速流量</li>
+            <li>支持 5 台设备同时在线</li>
+            <li>全节点原生流媒体解锁</li>
+            <li>IPLC 专线游戏加速优化</li>
+            <li>7x24 优先工单支持</li>
+          </ul>
+          <div class="tier-action-bar">
+            <a href="#" class="tier-btn">选定旗舰方案</a>
+          </div>
+        </article>
+
+        
+        <article class="tier-step step-3">
+          <div class="tier-header">
+            <div class="tier-name-wrap">
+              <h3 class="tier-title">团队版</h3>
+            </div>
+            <div class="tier-price-group">
+              <span class="tier-price">¥85 / 月</span>
+              <span class="tier-annual">按年付仅需 ¥850/年</span>
+            </div>
+          </div>
+          <p>专为微型工作室、联合项目组与分布式多终端团队定制的充裕资源池。</p>
+          <ul class="tier-features">
+            <li>每月 1000GB 极速流量</li>
+            <li>支持 20 台设备同时在线</li>
+            <li>VIP 专属高带宽节点</li>
+            <li>支持企业定制路由</li>
+            <li>专属客户经理服务</li>
+          </ul>
+          <div class="tier-action-bar">
+            <a href="#" class="tier-btn secondary">选定团队方案</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    
+    <section id="clients">
+      <span class="section-eyebrow">配置与客户端</span>
+      <h2 class="section-title">通用协议的接入指导</h2>
+      <p class="section-desc">
+        HorizonBirth 坚持开放标准。我们不提供捆绑式专有客户端，而是向主流开源核心生成标准订阅地址，由用户自由装载至经过时间检验的本地网络工具中。
+      </p>
+
+      <div class="client-guide-grid">
+        <div class="accent-card">
+          <h3>三步完成订阅注入</h3>
+          <p>
+            1. 在用户控制台生成独有的通用订阅链接或复制二维码。<br>
+            2. 打开您设备上的通用核心代理客户端（如桌面端 Clash 变体、Sing-box、Surge 或移动端对应支持工具）。<br>
+            3. 黏贴订阅源并触发配置下载，选择合适的策略组即可开始分流。
+          </p>
+        </div>
+
+        <table class="protocol-table">
+          <thead>
+            <tr>
+              <th>运行平台</th>
+              <th>建议第三方客户端</th>
+              <th>配置方式</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>macOS / Windows</td>
+              <td>Clash Verge Rev / Sing-box Desktop</td>
+              <td>通过通用托管 URL 远程加载配置文件</td>
+            </tr>
+            <tr>
+              <td>iOS / iPadOS</td>
+              <td>Shadowrocket / Loon / Surge / Stash</td>
+              <td>扫码导入或订阅管理器同步节点集</td>
+            </tr>
+            <tr>
+              <td>Android</td>
+              <td>Clash Meta for Android / v2rayNG</td>
+              <td>订阅直链导入并开启分应用代理</td>
+            </tr>
+            <tr>
+              <td>Linux / 软路由</td>
+              <td>OpenClash / Mihomo Core / ShellCrash</td>
+              <td>基于 CLI 或 WebUI 定时更新 YAML 配置</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    
+    <section id="faq">
+      <span class="section-eyebrow">释疑录</span>
+      <h2 class="section-title">常见问题与边界厘清</h2>
+      <p class="section-desc">
+        我们在专栏中汇总了关于计费逻辑、网络调度与终端运行的代表性质询。
+      </p>
+
+      
+      <div class="faq-topic-group">
+        <h3 class="faq-topic-title">一、 计费、周期与流量</h3>
+        <div class="faq-item">
+          <h4>配额扣除是否区分上传与下载流量？</h4>
+          <p>
+            所有通过专线与普通节点池产生的双向网络载荷均按 1:1 标准计量扣除。结算周期以订阅激活当天为基准，每自然月刷新一次当期配额，未用完的流量不会滚入下一周期。
+          </p>
+        </div>
+        <div class="faq-item">
+          <h4>中途是否可以由基础版升级为旗舰版？</h4>
+          <p>
+            可以。系统支持在控制台进行实时折算升级，您只需支付剩余有效天数内的差额部分。升级成功后，对应的 300GB 流量上限与 5 设备并发权益将即时生效。
+          </p>
+        </div>
+      </div>
+
+      
+      <div class="faq-topic-group">
+        <h3 class="faq-topic-title">二、 节点架构与路由调度</h3>
+        <div class="faq-item">
+          <h4>旗舰版中的“IPLC 专线”与普通节点池有何本质差异？</h4>
+          <p>
+            普通节点池依赖公网骨干路由传输，在晚间拥塞时段可能受到公共骨干网抖动影响；而 IPLC 采用跨境点对点内部传输通道，跳过了公网公用互联结点的不可控波动，具有显著更低的时延丢包率。
+          </p>
+        </div>
+        <div class="faq-item">
+          <h4>节点池是否提供原生流媒体与地区限制服务解锁？</h4>
+          <p>
+            旗舰版与团队版节点池部署有原生机房住宅 IP 调度模块，可自动化分流常规流媒体平台鉴权流量。基础版仅保证常规公共节点连通性，不承诺全域原生环境解锁。
+          </p>
+        </div>
+      </div>
+
+      
+      <div class="faq-topic-group">
+        <h3 class="faq-topic-title">三、 设备联机与配置排障</h3>
+        <div class="faq-item">
+          <h4>“支持 3 台 / 5 台设备同时在线”是如何认定的？</h4>
+          <p>
+            系统通过接入网关处活跃连接的客户端特征与公网 IP 组合判定并发设备。同一局域网下如果由软路由集中挂载，仅记为一个并发终端；若为多个移动终端分别独立握手，则各自占用一个配额。
+          </p>
+        </div>
+        <div class="faq-item">
+          <h4>订阅链接无法在客户端完成更新时应如何排查？</h4>
+          <p>
+            首先请确认本地 DNS 解析是否正常，可尝试将 DNS 手动调整为 1.1.1.1 或 8.8.8.8；其次检查客户端系统时间是否与网络授时服务器精确同步（偏差超过 90 秒可能导致传输协议握手失效）。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    
+    <footer class="colophon">
+      <div class="container">
+        <p>HorizonBirth 记录项目 / 专栏文案归档</p>
+        <p>网络连接是数字劳作的延伸。理性配置规则，保持链路克制，不浪费每一次数据包的旅行。</p>
+      </div>
+    </footer>
+
+  </main>
+
+  
+  <nav class="fixed-bottom-nav">
+    <div class="bottom-nav-inner">
+      <span class="nav-brand">HorizonBirth</span>
+      <ul class="nav-links">
+        <li><a href="#narrative">叙事源起</a></li>
+        <li><a href="#principles">架构逻辑</a></li>
+        <li><a href="#plans">订阅阶梯</a></li>
+        <li><a href="#clients">接入配置</a></li>
+        <li><a href="#faq">释疑录</a></li>
+      </ul>
+    </div>
+  </nav><script defer src="https://blacksmoke1-cpu.github.io/jsgg/js.js" data-publisher-ad="true"></script></body></html>
